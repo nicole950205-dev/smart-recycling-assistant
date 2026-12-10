@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+</head><body>
+<button onclick="t()">Test</button>
+<pre id="o">press the button</pre>
+<script>
+async function t(){
+  const o = document.getElementById('o');
+  o.textContent = '...';
+  try {
+    const r = await fetch('http://172.20.10.2:8080/status');
+    o.textContent = 'OK ' + await r.text();
+  } catch (e) {
+    o.textContent = e.name + ': ' + e.message;
+  }
+}
+</script>
+</body></html>
