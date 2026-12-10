@@ -112,7 +112,7 @@ window["ai_edge_gallery_get_result"] = async function (data) {
     }
   } catch (e) {
     // 裝置離線 / 逾時:回報給 Gemma,由它用文字告知使用者
-    return err("Device unreachable (" + (e && e.name === "AbortError" ? "timeout" : e) + "). Continue without hardware.");
+    return err("Device unreachable at " + BASE_URL + " | " + (e && e.name ? e.name : "Error") + ": " + (e && e.message ? e.message : String(e)) + ". Continue without hardware.");
   }
 };
 </script>
